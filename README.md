@@ -1,83 +1,45 @@
-## Content
+## What you will do
 
-## EduRisk Analytics Backend API
+Update your backend documentation for Lab 10.
 
-This is the Lab 08 FastAPI backend for EduRisk Analytics.
-
-## Description
-
-This backend provides basic API endpoints for student records and dashboard summaries.
-
-## Tools
-
-- Python
-- FastAPI
-- Uvicorn
-- Swagger UI
-
-## How to Run
-
-```bash
-uvicorn main:app --reload
-```
-
-## Local API URL
+## File
 
 ```text
-http://127.0.0.1:8000
+README.md
 ```
 
-## Swagger Documentation
+## Add This Section
+
+## Lab 10 Update: Database Integration
+
+In Lab 10, this backend was extended with SQLite database integration using SQLAlchemy.
+
+## Database
 
 ```text
-http://127.0.0.1:8000/docs
+SQLite database file:
+edurisk.db
 ```
 
-## Endpoints
+## New Database Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | API home information |
-| GET | `/students` | Get all students |
-| GET | `/summary` | Get dashboard summary |
-| GET | `/students/{student_id}` | Get one student by ID |
-| GET | `/courses/{course_name}` | Get students by course |
-| GET | `/filter-students` | Filter students using query parameters |
+| GET | `/db/students` | Read all students from database |
+| GET | `/db/students/{student_id}` | Read one student from database |
+| POST | `/db/students` | Add a new student to database |
 
-## Example Query URLs
-
-```text
-/filter-students?course=Python
-/filter-students?risk_level=High%20Risk
-/filter-students?course=Web%20App&risk_level=High%20Risk
-```
-
-## Course Note
-
-This lab focuses on GET endpoints, routing, JSON responses, path parameters, query parameters, and Swagger UI.
-
-Pydantic schemas, POST requests, database integration, authentication, testing, and ML model serving will be covered in later labs.
-
-## Lab 09 Update: Pydantic Schemas and Validation
-
-In Lab 09, this backend was extended with a validated POST endpoint.
-
-New endpoint:
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/risk-check` | Validate risk-check input and return a risk result |
-
-## Request Body Example
+## New Student Request Body
 
 ```json
 {
-  "student_name": "Sok Dara",
+  "student_id": "S006",
+  "student_name": "Srey Neang",
   "course": "Web App",
-  "score": 85,
-  "attendance": 90,
-  "study_hours": 12,
-  "notes": "Optional note"
+  "score": 78,
+  "attendance": 82,
+  "study_hours": 9,
+  "risk_level": "Low Risk"
 }
 ```
 
@@ -85,25 +47,13 @@ New endpoint:
 
 | Field | Type | Rule |
 |---|---|---|
+| `student_id` | string | required, unique |
 | `student_name` | string | required, not empty |
 | `course` | string | required, not empty |
 | `score` | integer | 0 to 100 |
 | `attendance` | integer | 0 to 100 |
 | `study_hours` | integer | 0 or greater |
-| `notes` | string or null | optional |
-
-## Risk Rules
-
-```text
-High Risk:
-score < 60 OR attendance < 70
-
-Medium Risk:
-score < 75 OR attendance < 80
-
-Low Risk:
-otherwise
-```
+| `risk_level` | string | required |
 
 ## Swagger Documentation
 
@@ -113,4 +63,4 @@ http://127.0.0.1:8000/docs
 
 ## Expected Result
 
-Your README explains the new validated POST endpoint.
+Your README explains the new database integration.
